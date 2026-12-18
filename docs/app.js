@@ -29,3 +29,28 @@ document.querySelectorAll("[data-metric]").forEach(button=>button.addEventListen
   });
 }));
 document.querySelectorAll("[data-step],[data-metric]").forEach(button=>button.setAttribute("aria-pressed",button.classList.contains("active")));
+
+// Reveal sections when they enter the viewport. All content remains visible without JS.
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.animate(
+        [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 650, easing: "cubic-bezier(.22,.75,.25,1)" }
+      );
+      reveal.unobserve(entry.target);
+    });
+  }, { threshold: .1 });
+  document.querySelectorAll(".section-head, .feature-grid, .gallery, .workflow, .architecture-grid, .result-panel, .learning, .case-content section").forEach(element => reveal.observe(element));
+
+  document.querySelectorAll("[data-step]").forEach(button => button.addEventListener("click", () => {
+    document.querySelector(".workflow-body").animate(
+      [{ opacity: .35, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0)" }],
+      { duration: 350, easing: "ease-out" }
+    );
+  }));
+  document.querySelectorAll("[data-metric]").forEach(button => button.addEventListener("click", () => {
+    document.getElementById("metric-title").animate([{ opacity: .4 }, { opacity: 1 }], { duration: 300 });
+  }));
+}
