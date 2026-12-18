@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" role="img" aria-labelledby="title desc">
+  <title id="title">Nexus software system architecture</title>
+  <desc id="desc">The user entrusts requests to React renderer and Electron IPC boundary. Main process coordinates agent runtime, context, providers, permission checks and tool executor. SQLite stores local state and crypto protects credentials. External model APIs and connected services communicate through provider adapters and integrations. Tool results loop to agent.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fcfa"/><stop offset="1" stop-color="#eaf3fc"/></linearGradient>
+    <linearGradient id="main" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#effaf6"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#397c70" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="bluearrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#39749b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text {font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#173b36}
+      .heading {font-size:24px;font-weight:700;letter-spacing:-.5px}
+      .boundary {font-size:14px;font-weight:750;letter-spacing:1.2px;fill:#46726a}
+      .name {font-size:19px;font-weight:700}
+      .note {font-size:14px;fill:#48635f}
+      .label {font-size:14px;font-weight:650;fill:#357465}
+      .external {fill:#365e82}
+      .box {fill:#fff;stroke:#b4d5cd;stroke-width:1.4}
+      .route {fill:none;stroke:#397c70;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}
+      .duplex {marker-start:url(#arrow)}
+      .remote {fill:none;stroke:#39749b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#bluearrow);marker-start:url(#bluearrow)}
+    </style>
+  </defs>
+  <rect width="1180" height="900" rx="24" fill="url(#background)"/>
+  <text x="30" y="38" class="heading">Nexus · runtime &amp; integration architecture</text>
+  <text x="1150" y="37" class="note" text-anchor="end">Component and data-flow view</text>
+
+  <!-- Application and process boundaries -->
+  <rect x="27" y="58" width="1126" height="691" rx="20" fill="url(#main)" stroke="#9fc9be" stroke-width="1.8"/>
+  <text x="46" y="84" class="boundary">LOCAL DESKTOP APPLICATION · ELECTRON</text>
+
+  <rect x="48" y="104" width="1084" height="107" rx="14" fill="#e8f7f1" stroke="#b7dbcf"/>
+  <text x="64" y="125" class="boundary">RENDERER PROCESS · CONTEXT ISOLATION</text>
+  <rect x="70" y="138" width="246" height="54" rx="10" class="box"/>
+  <text x="193" y="159" class="name" text-anchor="middle">User / workspace UI</text>
+  <text x="193" y="178" class="note" text-anchor="middle">Chat · projects · meetings / jobs</text>
+  <rect x="412" y="138" width="349" height="54" rx="10" class="box"/>
+  <text x="586" y="159" class="name" text-anchor="middle">React + TypeScript renderer</text>
+  <text x="586" y="178" class="note" text-anchor="middle">Request, conversation state, streamed events</text>
+  <rect x="875" y="138" width="234" height="54" rx="10" class="box"/>
+  <text x="992" y="159" class="name" text-anchor="middle">Debug drawer</text>
+  <text x="992" y="178" class="note" text-anchor="middle">Events, traces and export</text>
+  <path d="M316 165 H412" class="route duplex"/>
+  <path d="M761 165 H875" class="route"/>
+
+  <rect x="48" y="233" width="1084" height="60" rx="12" fill="#cdece4" stroke="#a1cabe"/>
+  <text x="590" y="258" class="name" text-anchor="middle">Electron preload &amp; IPC bridge</text>
+  <text x="590" y="279" class="note" text-anchor="middle">Invoke handlers · typed event stream · request / response boundary</text>
+  <path d="M586 192 V233" class="route duplex"/>
+
+  <rect x="48" y="312" width="1084" height="415" rx="14" fill="#f5fbf9" stroke="#a7cfc5" stroke-dasharray="7 5"/>
+  <text x="64" y="335" class="boundary">PRIVILEGED MAIN PROCESS · NODE.JS / TYPESCRIPT</text>
+
+  <!-- Main agent plane -->
+  <rect x="73" y="363" width="262" height="115" rx="13" class="box"/>
+  <text x="204" y="389" class="name" text-anchor="middle">Context &amp; intent engine</text>
+  <text x="204" y="415" class="note" text-anchor="middle">Relevant tool groups</text>
+  <text x="204" y="436" class="note" text-anchor="middle">Compaction · token budgeting</text>
+  <text x="204" y="457" class="note" text-anchor="middle">Connected app context</text>
+
+  <rect x="414" y="363" width="352" height="115" rx="14" fill="#d5f3e9" stroke="#68aa99" stroke-width="2"/>
+  <text x="590" y="391" class="name" text-anchor="middle">Agent query loop</text>
+  <text x="590" y="418" class="note" text-anchor="middle">Assemble prompt · stream model output</text>
+  <text x="590" y="439" class="note" text-anchor="middle">Handle calls · inject results · iterate</text>
+  <text x="590" y="460" class="note" text-anchor="middle">Clarification / subagent orchestration</text>
+
+  <rect x="845" y="363" width="262" height="115" rx="13" class="box"/>
+  <text x="976" y="389" class="name" text-anchor="middle">Model provider adapter</text>
+  <text x="976" y="415" class="note" text-anchor="middle">OpenAI · Anthropic · vLLM</text>
+  <text x="976" y="436" class="note" text-anchor="middle">Streaming inference API</text>
+  <text x="976" y="457" class="note" text-anchor="middle">Normalizes provider events</text>
+  <path d="M590 293 V363" class="route duplex"/>
+  <text x="604" y="350" class="label">IPC events</text>
+  <path d="M335 419 H414" class="route duplex"/>
+  <path d="M766 419 H845" class="route duplex"/>
+
+  <!-- Execution, persistence and control plane -->
+  <rect x="73" y="548" width="262" height="144" rx="13" class="box"/>
+  <text x="204" y="573" class="name" text-anchor="middle">Local data &amp; secrets</text>
+  <text x="204" y="597" class="note" text-anchor="middle">SQLite + Drizzle</text>
+  <text x="204" y="618" class="note" text-anchor="middle">Conversations · project records</text>
+  <text x="204" y="639" class="note" text-anchor="middle">Automations · tool traces</text>
+  <line x1="96" x2="312" y1="650" y2="650" stroke="#d9e8e3"/>
+  <text x="204" y="674" class="note" text-anchor="middle">AES-256-GCM credential store</text>
+  <path d="M414 450 H376 V619 H335" class="route duplex"/>
+  <text x="367" y="529" class="label" text-anchor="end">State / trace</text>
+
+  <rect x="414" y="548" width="352" height="144" rx="13" fill="#effaf6" stroke="#8ec3b6" stroke-width="1.7"/>
+  <text x="590" y="573" class="name" text-anchor="middle">Tool governance &amp; execution</text>
+  <text x="590" y="597" class="note" text-anchor="middle">PermissionStore · approval / denial</text>
+  <text x="590" y="618" class="note" text-anchor="middle">Registry · schema / argument validation</text>
+  <text x="590" y="639" class="note" text-anchor="middle">Dispatcher · filesystem path boundary</text>
+  <line x1="440" x2="740" y1="650" y2="650" stroke="#c6e4da"/>
+  <text x="590" y="674" class="note" text-anchor="middle">Structured results / errors returned to loop</text>
+  <path d="M552 478 V548" class="route"/>
+  <text x="539" y="518" text-anchor="end" class="label">Tool calls</text>
+  <path d="M628 548 V478" class="route"/>
+  <text x="640" y="518" class="label">Results / errors</text>
+
+  <rect x="845" y="548" width="262" height="144" rx="13" class="box"/>
+  <text x="976" y="573" class="name" text-anchor="middle">Apps &amp; MCP adapters</text>
+  <text x="976" y="597" class="note" text-anchor="middle">First-party app modules</text>
+  <text x="976" y="618" class="note" text-anchor="middle">MCP tool discovery</text>
+  <text x="976" y="639" class="note" text-anchor="middle">stdio · HTTP · SSE</text>
+  <line x1="868" x2="1084" y1="650" y2="650" stroke="#d9e8e3"/>
+  <text x="976" y="674" class="note" text-anchor="middle">External tool invocation</text>
+  <path d="M766 620 H845" class="route duplex"/>
+
+  <!-- Remote dependencies -->
+  <rect x="48" y="777" width="1084" height="102" rx="14" fill="#e9f2fc" stroke="#a8c9e7"/>
+  <text x="64" y="800" class="boundary external">EXTERNAL SYSTEMS · NETWORK / PROCESS BOUNDARY</text>
+  <rect x="72" y="812" width="675" height="50" rx="10" fill="#fff" stroke="#bad2e8"/>
+  <text x="410" y="833" class="name" text-anchor="middle">Inference endpoints</text>
+  <text x="410" y="852" class="note" text-anchor="middle">Hosted OpenAI / Anthropic · self-hosted Qwen3-32B on RunPod / vLLM</text>
+  <rect x="794" y="812" width="314" height="50" rx="10" fill="#fff" stroke="#bad2e8"/>
+  <text x="951" y="833" class="name" text-anchor="middle">Connected tools &amp; services</text>
+  <text x="951" y="852" class="note" text-anchor="middle">Slack · GitHub · Jira · Google · MCP</text>
+  <path d="M1107 420 H1120 V760 H718 V812" class="remote"/>
+  <path d="M976 692 V812" class="remote"/>
+</svg>

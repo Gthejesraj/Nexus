@@ -42,22 +42,9 @@ Nexus connects fragmented workplace tools through a single agentic interface. It
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  A[React desktop UI] --> B[Electron IPC]
-  B --> C[Agent query loop]
-  C --> D[Intent routing and context management]
-  D --> E[Provider abstraction]
-  E --> F[Hosted LLM or fine-tuned Qwen3 via vLLM]
-  F --> G[Structured tool call]
-  G --> H[Permission and schema checks]
-  H --> I[Dynamic tool registry / MCP]
-  I --> J[Slack / GitHub / Jira / Google]
-  J --> C
-  C --> K[(SQLite conversation and tool traces)]
-  G --> L[AskUser clarification]
-  L --> A
-```
+[![Nexus software system architecture](docs/assets/system-architecture.svg)](https://gthejesraj.github.io/Nexus/#architecture)
+
+The diagram traces the desktop process boundary, inference adapter, agent loop, tool execution and local persistence.
 
 The orchestration harness filters tools, validates proposed actions and checks granted permissions. Credential encryption, filesystem boundaries and persisted tool traces support traceability. Provider abstraction enables hosted models and self-hosted inference with a consistent tool-call interface.
 

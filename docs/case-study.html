@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="theme-color" content="#f5faf9"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Engineering case study of Nexus, a governed desktop AI orchestrator with a fine-tuned Qwen3 model and reproducible evaluation.">
-<title>Nexus — Engineering case study</title><link rel="stylesheet" href="style.css?v=light-glass-20261218"><script src="app.js?v=light-glass-20261218" defer></script>
+<title>Nexus — Engineering case study</title><link rel="stylesheet" href="style.css?v=system-architecture-20261218"><script src="app.js?v=light-glass-20261218" defer></script>
 </head>
 <body>
 <header class="top"><a class="logo" href="./"><span class="mark">✳</span> Nexus<span class="dot">.</span></a><nav><a href="./#product">Product</a><a href="./#architecture">Architecture</a><a href="./#results">Results</a></nav><a class="small-button" href="https://github.com/Gthejesraj/Nexus">GitHub ↗</a></header>
@@ -24,7 +24,11 @@
 <p>We designed Nexus around four engineering constraints:</p><ul><li>Keep model-proposed actions within registered tool schemas and granted permissions.</li><li>Maintain traceable execution state across multi-turn workflows and application restarts.</li><li>Reduce context overhead as the connected tool catalog grows.</li><li>Make hosted and self-hosted inference interchangeable and evaluate the resulting behavior reproducibly.</li></ul></section>
 <section id="design"><h2>System design</h2>
 <p>The React/TypeScript renderer communicates with Electron's main process over IPC. The main process assembles model context, streams responses, invokes the execution harness and persists conversation state. SQLite and Drizzle back conversations, project resources, automations and tool traces.</p>
-<div class="case-callout"><h3>Runtime boundary</h3><p>Renderer → Electron IPC → agent query loop → provider → schema and permission checks → tool executor → result injection → persisted trace.</p></div>
+<figure class="system-diagram">
+<div class="diagram-top"><div><strong>Runtime component architecture</strong><span>Process boundaries, data flow, inference and tool execution</span></div><a href="assets/system-architecture.svg" target="_blank" rel="noopener">Open full diagram ↗</a></div>
+<div class="diagram-scroll" tabindex="0" aria-label="Scrollable Nexus architecture diagram"><img src="assets/system-architecture.svg" alt="Nexus system architecture with React renderer, Electron IPC, agent query loop, provider adapters, permission-gated tool execution, encrypted SQLite persistence and external integrations."></div>
+<figcaption>Double-headed arrows indicate bidirectional exchanges. Green paths show desktop runtime and tool-call data flow. Blue paths show external model and integration connections.</figcaption>
+</figure>
 <p>The provider abstraction supports OpenAI, Anthropic and self-hosted vLLM endpoints. Keeping model inference behind a stable interface allows the same tool registry and runtime policy to serve fine-tuned and hosted models without changing the application workflow.</p>
 <figure><img src="assets/project-dashboard.png" alt="Original desktop prototype with project health, linked activity and cross-application context"><figcaption>Desktop prototype showing aggregated project activity, health and linked service data.</figcaption></figure></section>
 <section id="execution"><h2>Execution, authorization &amp; observability</h2>
