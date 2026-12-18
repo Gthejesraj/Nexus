@@ -111,6 +111,8 @@ Developed as a four-person capstone at San José State University, Department of
 
 **Thejes Raj Gangadhar** · Jayam Shah · Yashwanth Reddy Katipally · Winston Chen
 
+Thejes Raj Gangadhar’s primary track was ML training and evaluation, including QLoRA pipelines, HumanEval, MBPP and DialogSum benchmark evaluation, and results reporting (project report, Table I).
+
 Report-based evaluation figures are from Tables IV and VII of the team project report. Screenshots show the original desktop prototype.
 
 ---
