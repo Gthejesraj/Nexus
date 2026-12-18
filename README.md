@@ -14,7 +14,7 @@
 [![QLoRA](https://img.shields.io/badge/QLoRA-Qwen3%2032B-22313F)](training/)
 [![vLLM](https://img.shields.io/badge/vLLM-Self--hosted%20inference-22313F)](training/deploy/)
 
-<img src="docs/assets/project-dashboard.png" width="920" alt="Nexus desktop prototype showing project health and cross-application activity">
+<a href="https://gthejesraj.github.io/Nexus/"><img src="docs/assets/nexus-cover.png" width="920" alt="Nexus project showcase with the actual desktop prototype"></a>
 
 *Actual project dashboard from the desktop prototype.*
 
