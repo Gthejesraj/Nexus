@@ -39,6 +39,7 @@
 
 /* Translucent surfaces and light, layered visual depth. */
 :root {
+  color-scheme: light;
   --bg: #f5faf9;
   --surface: rgba(255, 255, 255, .78);
   --line: rgba(126, 161, 153, .27);
