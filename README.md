@@ -6,8 +6,8 @@
 
 **A local-first desktop AI orchestrator for governed, multi-step work across connected applications.**
 
-[![Project showcase](https://img.shields.io/badge/Explore%20Nexus-98F3DB?style=for-the-badge&logo=github&logoColor=09291F)](https://gthejesraj.github.io/Nexus/)
-[![Technical case study](https://img.shields.io/badge/Technical%20case%20study-192C38?style=for-the-badge)](https://gthejesraj.github.io/Nexus/case-study.html)
+[![Project showcase](https://img.shields.io/badge/Explore%20Nexus-087C66?style=for-the-badge&logo=github&logoColor=white)](https://gthejesraj.github.io/Nexus/)
+[![Technical case study](https://img.shields.io/badge/Engineering%20case%20study-314F47?style=for-the-badge)](https://gthejesraj.github.io/Nexus/case-study.html)
 
 [![Electron](https://img.shields.io/badge/Electron-React%20%2B%20TypeScript-22313F)](https://www.electronjs.org/)
 [![MCP](https://img.shields.io/badge/MCP-Tool%20interoperability-22313F)](https://modelcontextprotocol.io/)
